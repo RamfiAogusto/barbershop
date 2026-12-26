@@ -4,7 +4,15 @@ import { MapPin, Phone } from "@phosphor-icons/react/dist/ssr"
 
 import { BUSINESS } from "@/lib/site-content"
 
-export function Hero() {
+interface HeroProps {
+  rating: number | null
+  totalRatings: number | null
+  isFallback: boolean
+}
+
+export function Hero({ rating, totalRatings, isFallback }: HeroProps) {
+  const hasReviews = !isFallback && rating !== null && totalRatings !== null && totalRatings > 0
+
   // La entrada escalona el orden de lectura: primero donde estamos, despues
   // quienes somos, despues como reservar. La animacion sigue la jerarquia,
   // no la decora. Se resuelve con CSS para que el contenido sea visible
@@ -42,6 +50,17 @@ export function Hero() {
           Cortando en Ensanche Carmelita desde 2003. Máquina, tijera y navaja,
           sin apuro y sin improvisar.
         </p>
+
+        {hasReviews && (
+          <a
+            href="#resenas"
+            className="hero-rise mt-5 inline-flex w-fit items-center gap-2 border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+            style={{ animationDelay: "0.28s" }}
+          >
+            <span aria-hidden className="text-primary">★</span>
+            <span>{rating.toFixed(1).replace(".", ",")} · {totalRatings} reseñas en Google</span>
+          </a>
+        )}
 
         <div className="hero-rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.32s" }}>
           <a
