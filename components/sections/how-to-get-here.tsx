@@ -1,60 +1,19 @@
-"use client"
-
-import Image from "next/image"
-import { useState } from "react"
+import type { CSSProperties } from "react"
 
 import { BUSINESS } from "@/lib/site-content"
 import { WALKING_MAP } from "@/lib/walking-map"
 
+import { PlayWhenVisible } from "./play-when-visible"
 import { SectionHeading } from "./section-heading"
 
 type Route = (typeof WALKING_MAP.routes)[number]
 type RouteId = Route["id"]
-type LandmarkId =
-  | (typeof WALKING_MAP.landmarks)[number]["id"]
-  | (typeof WALKING_MAP.references)[number]["id"]
 type Anchor = "start" | "middle" | "end"
 
-const SHOP_DESTINATION =
-  "destination=18.4801674%2C-69.9498448&destination_place_id=ChIJqX-RDUiJr44RC2yG2fkCkTM"
-
-const ROUTE_ORIGINS: Record<RouteId, { lat: number; lon: number }> = {
-  "metro-plaza": { lat: 18.4783568, lon: -69.9490466 },
-  infotep: { lat: 18.4810507, lon: -69.9491898 },
-}
-
-// Cada ruta lleva su propio color para que, al cambiar de origen, no se confundan.
+// Cada ruta lleva su propio color para que se distinga aun cuando queda tenue.
 const ROUTE_COLORS: Record<Route["color"], string> = {
   red: "hsl(var(--primary))",
   amber: "#E9B44C",
-}
-
-const ROUTE_SHORT_NAMES: Record<RouteId, string> = {
-  "metro-plaza": "Metro Plaza",
-  infotep: "INFOTEP",
-}
-
-// Las fotos reales se agregan aqui cuando existan, en public/assets/mapa/.
-// Sin foto, la tarjeta muestra solo el nombre y la descripcion.
-const LANDMARK_PHOTOS: Partial<Record<LandmarkId, { src: string; alt: string }>> = {}
-
-const LANDMARK_DETAILS: Record<LandmarkId, { name: string; description: string }> = {
-  ibi: {
-    name: "Iglesia Bautista Internacional",
-    description: "Queda a pocos metros del local, frente al play.",
-  },
-  play: {
-    name: "El play",
-    description: "El play de pelota. Es una buena referencia: D' Rafa queda cerca, junto a la iglesia.",
-  },
-  "metro-plaza": {
-    name: "Metro Plaza Charles Sumner",
-    description: "Centro comercial sobre la avenida Charles Sumner.",
-  },
-  infotep: {
-    name: "INFOTEP",
-    description: "Dirección Regional Metropolitana del INFOTEP.",
-  },
 }
 
 // Posicion de cada rotulo respecto de su punto. Se ajusta a mano para que ningun
@@ -73,82 +32,25 @@ const LANDMARK_PLACEMENT: Record<
   play: { dx: 0, dy: 39, anchor: "middle", text: "EL PLAY" },
 }
 
-function activateWithKeyboard(event: React.KeyboardEvent<SVGGElement>, onActivate: () => void) {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault()
-    onActivate()
-  }
+function routeCycleStyle(route: Route): CSSProperties {
+  return {
+    "--route-color": ROUTE_COLORS[route.color],
+    "--route-delay": route.id === "infotep" ? "-6s" : "0s",
+  } as CSSProperties
 }
 
 export function HowToGetHere() {
-  const [selectedRouteId, setSelectedRouteId] = useState<RouteId>("metro-plaza")
-  const [activeLandmarkId, setActiveLandmarkId] = useState<LandmarkId | null>(null)
-
-  const selectedRoute = WALKING_MAP.routes.find((route) => route.id === selectedRouteId)
-  if (!selectedRoute) return null
-
-  const toggleLandmark = (id: LandmarkId) =>
-    setActiveLandmarkId((current) => (current === id ? null : id))
-
-  const activeLandmark = activeLandmarkId ? LANDMARK_DETAILS[activeLandmarkId] : null
-  const activePhoto = activeLandmarkId ? LANDMARK_PHOTOS[activeLandmarkId] : undefined
-  const origin = ROUTE_ORIGINS[selectedRoute.id]
-  const directionsUrl =
-    `https://www.google.com/maps/dir/?api=1&origin=${origin.lat}%2C${origin.lon}` +
-    `&${SHOP_DESTINATION}&travelmode=walking`
-
   return (
     <section id="como-llegar" className="border-t border-border py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SectionHeading title="Cómo llegar" ghost="Ubicación" />
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <PlayWhenVisible className="mt-16 grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="min-w-0 lg:col-span-7">
-            <div
-              role="tablist"
-              aria-label="Elige desde dónde vienes"
-              className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2"
-            >
-              {WALKING_MAP.routes.map((route) => {
-                const selected = route.id === selectedRouteId
-                return (
-                  <button
-                    key={route.id}
-                    id={`route-tab-${route.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls="route-map"
-                    onClick={() => setSelectedRouteId(route.id)}
-                    className={`flex min-h-11 items-center justify-between border px-4 py-3 text-left text-sm font-semibold uppercase tracking-[0.1em] transition-colors ${
-                      selected
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-surface text-foreground hover:border-muted-foreground"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 rounded-full ring-1 ring-foreground/60"
-                        style={{ backgroundColor: ROUTE_COLORS[route.color] }}
-                      />
-                      Desde {ROUTE_SHORT_NAMES[route.id]}
-                    </span>
-                    <span className="text-xs tracking-normal">{route.minutes} min</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            <div
-              id="route-map"
-              role="tabpanel"
-              aria-labelledby={`route-tab-${selectedRoute.id}`}
-              className="overflow-hidden border border-border bg-surface"
-            >
+            <div className="overflow-hidden border border-border bg-surface">
               <svg
                 viewBox={WALKING_MAP.viewBox}
-                role="group"
+                role="img"
                 aria-label="Mapa con los recorridos a pie desde Metro Plaza Charles Sumner e INFOTEP hasta D' Rafa Peluquería"
                 className="block h-auto w-full"
               >
@@ -196,29 +98,25 @@ export function HowToGetHere() {
                   </text>
                 ))}
 
-                {/* Solo la ruta elegida va marcada; la otra queda tenue para que se vea que existe. */}
                 <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-                  {WALKING_MAP.routes.map((route) =>
-                    route.id === selectedRoute.id ? (
+                  {WALKING_MAP.routes.map((route) => (
+                    <g key={route.id} style={routeCycleStyle(route)}>
                       <path
-                        key={`${route.id}-selected`}
+                        d={route.d}
+                        className="walking-route-base"
+                        stroke={ROUTE_COLORS[route.color]}
+                        strokeWidth="3"
+                        strokeDasharray="7 9"
+                      />
+                      <path
                         d={route.d}
                         pathLength="1"
-                        className="walking-route walking-route--selected"
+                        className="walking-route-overlay"
                         stroke={ROUTE_COLORS[route.color]}
                         strokeWidth="9"
                       />
-                    ) : (
-                      <path
-                        key={route.id}
-                        d={route.d}
-                        className="stroke-muted-foreground"
-                        strokeWidth="3"
-                        strokeDasharray="7 9"
-                        opacity="0.18"
-                      />
-                    ),
-                  )}
+                    </g>
+                  ))}
                 </g>
 
                 {WALKING_MAP.references.map((reference) => {
@@ -227,18 +125,7 @@ export function HowToGetHere() {
                   const textX = reference.x + placement.dx
                   const textY = reference.y + placement.dy
                   return (
-                    <g
-                      key={reference.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Ver información de ${reference.label}`}
-                      className="cursor-pointer outline-none"
-                      onClick={() => toggleLandmark(reference.id)}
-                      onKeyDown={(event) =>
-                        activateWithKeyboard(event, () => toggleLandmark(reference.id))
-                      }
-                    >
-                      <circle cx={reference.x} cy={reference.y} r="22" fill="transparent" />
+                    <g key={reference.id}>
                       <circle
                         cx={reference.x}
                         cy={reference.y}
@@ -272,18 +159,7 @@ export function HowToGetHere() {
                 {WALKING_MAP.landmarks.map((landmark) => {
                   const placement = LANDMARK_PLACEMENT[landmark.id]
                   return (
-                    <g
-                      key={landmark.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Ver información de ${landmark.label}`}
-                      className="cursor-pointer outline-none"
-                      onClick={() => toggleLandmark(landmark.id)}
-                      onKeyDown={(event) =>
-                        activateWithKeyboard(event, () => toggleLandmark(landmark.id))
-                      }
-                    >
-                      <circle cx={landmark.x} cy={landmark.y} r="21" fill="transparent" />
+                    <g key={landmark.id}>
                       <circle
                         cx={landmark.x}
                         cy={landmark.y}
@@ -349,30 +225,6 @@ export function HowToGetHere() {
                 </g>
               </svg>
             </div>
-
-            <div aria-live="polite" className="mt-4">
-              {activeLandmark && (
-                <div className="flex gap-4 border border-border bg-surface p-4 sm:p-5">
-                  {activePhoto && (
-                    <Image
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      width={120}
-                      height={90}
-                      className="h-[90px] w-[120px] object-cover"
-                    />
-                  )}
-                  <div>
-                    <p className="font-display text-xl font-semibold text-foreground">
-                      {activeLandmark.name}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {activeLandmark.description}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
           </div>
 
           <div className="lg:col-span-5">
@@ -381,30 +233,46 @@ export function HowToGetHere() {
               INFOTEP y de la Iglesia Bautista Internacional.
             </p>
 
-            <div className="mt-9 border border-border bg-surface p-5 sm:p-6">
-              <p className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-faint">
-                Desde {selectedRoute.from}
-              </p>
-              <p className="mt-2 font-display text-3xl font-semibold text-foreground">
-                {selectedRoute.minutes} min a pie · {selectedRoute.meters} m
-              </p>
-              <ol className="mt-6 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
-                {selectedRoute.steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <p className="mt-6 text-sm text-faint">Tiempos estimados según Google Maps.</p>
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-7 inline-flex min-h-11 items-center bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary-hot"
-              >
-                Cómo llegar en Google Maps
-              </a>
+            <div className="mt-9 space-y-4">
+              {WALKING_MAP.routes.map((route) => (
+                <article
+                  key={route.id}
+                  className="walking-route-card border bg-surface p-5 sm:p-6"
+                  style={routeCycleStyle(route)}
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 rounded-full ring-1 ring-foreground/60"
+                      style={{ backgroundColor: ROUTE_COLORS[route.color] }}
+                    />
+                    <p className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-faint">
+                      Desde {route.from}
+                    </p>
+                  </div>
+                  <p className="mt-2 font-display text-3xl font-semibold text-foreground">
+                    {route.minutes} min a pie · {route.meters} m
+                  </p>
+                  <ol className="mt-6 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
+                    {route.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </article>
+              ))}
             </div>
+
+            <p className="mt-6 text-sm text-faint">Tiempos estimados según Google Maps.</p>
+            <a
+              href={BUSINESS.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex min-h-11 items-center bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary-hot"
+            >
+              Cómo llegar en Google Maps
+            </a>
           </div>
-        </div>
+        </PlayWhenVisible>
       </div>
     </section>
   )
