@@ -295,23 +295,37 @@
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Las rutas ya son visibles por defecto. Los navegadores que soportan
-   animaciones ligadas al scroll las dibujan al entrar en la seccion. */
+/* La ruta elegida se dibuja al hacer clic; sin movimiento reducido queda trazada. */
 @keyframes walking-route-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .walking-route {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: walking-route-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 15% cover 35%;
-    }
+/* Al cambiar de origen, la ruta elegida se vuelve a dibujar sin depender del scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .walking-route--selected {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: walking-route-draw 0.8s ease-out both;
+  }
+
+  .map-shop-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-shop-pulse 1.8s ease-out infinite;
+  }
+}
+
+@keyframes map-shop-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  55% {
+    opacity: 0;
+    transform: scale(1.4);
   }
 }
 

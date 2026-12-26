@@ -1,21 +1,14 @@
 /**
  * Datos del mapa "Como llegar", ya proyectados a un lienzo SVG de 900x602.
  *
- * Generado a partir de OpenStreetMap (calles) y de rutas a pie de OSRM, no de
- * un servicio en vivo: asi el mapa no carga JavaScript ni teselas de terceros y
- * no frena la portada. Distancias y tiempos son estimaciones a pie.
- * Para regenerarlo hay que volver a proyectar las coordenadas; los puntos de
- * referencia reales estan en `PLACES_GEO`.
+ * Calles y cancha vienen de OpenStreetMap. El recorrido desde el INFOTEP sale por
+ * la calle de servicio hacia la Av. John F. Kennedy, recorre su frente hacia el
+ * oeste y baja por la Calle 4 hasta el local (asi lo traza Google Maps). El de
+ * Metro Plaza sigue la calle Las Caobas. Los minutos y metros son los que da
+ * Google Maps para ir a pie. No hay servicio en vivo: es SVG estatico.
  */
-
-export const PLACES_GEO = {
-  shop: { lat: 18.4801674, lon: -69.9498448 },
-  "metro-plaza": { lat: 18.4783568, lon: -69.9490466 },
-  infotep: { lat: 18.4810507, lon: -69.9491898 },
-} as const
-
 export const WALKING_MAP = {
-  "viewBox": "0 0 900 602",
+  "viewBox": "105 0 700 545",
   "streets": [
     {
       "d": "M773.1 355.1 L757.3 316.5 L742.5 287.2 L732.7 270.4 L725.8 255.0 L719.7 237.9 L715.7 227.4 L713.1 216.9 L708.4 195.3 L706.4 182.9 L703.7 158.0 L699.0 103.2 L697.3 82.0",
@@ -223,24 +216,22 @@ export const WALKING_MAP = {
       "x": 738,
       "y": 325,
       "rotate": 62,
-      "text": "Av. Winston Churchill",
-      "major": true
+      "text": "Av. Winston Churchill"
     },
     {
       "x": 381,
-      "y": 18,
+      "y": 30,
       "rotate": -7,
-      "text": "Av. John F. Kennedy",
-      "major": true
+      "text": "Av. John F. Kennedy"
     }
   ],
-  "places": [
-    {
-      "id": "shop",
-      "label": "D' Rafa",
-      "x": 321.2,
-      "y": 233.9
-    },
+  "shop": {
+    "id": "shop",
+    "label": "D' Rafa",
+    "x": 321.2,
+    "y": 233.9
+  },
+  "references": [
     {
       "id": "metro-plaza",
       "label": "Metro Plaza Charles Sumner",
@@ -254,28 +245,54 @@ export const WALKING_MAP = {
       "y": 145.3
     }
   ],
+  "landmarks": [
+    {
+      "id": "ibi",
+      "label": "Iglesia Bautista Internacional",
+      "x": 263.8,
+      "y": 310.1
+    },
+    {
+      "id": "play",
+      "label": "El play",
+      "x": 347.2,
+      "y": 304.1
+    }
+  ],
+  "playOutline": "M374.7 274.6 L381.9 336.8 L358.3 333.8 L338.8 324.6 L326.5 314.4 L314.1 297.0 L308.6 276.9 L374.7 274.6 Z",
+  "churchOutline": "M275.7 290.2 L247.7 291.4 L247.4 289.7 L234.0 290.2 L223.7 290.6 L226.8 328.2 L278.7 328.9 L275.7 290.2 Z",
   "routes": [
     {
       "id": "metro-plaza",
       "from": "Metro Plaza Charles Sumner",
-      "meters": 430,
       "minutes": 6,
+      "meters": 400,
+      "color": "red",
       "streets": [
-        "Calle Las Caobas",
-        "Calle Las Javillas"
+        "Calle Las Caobas"
       ],
-      "d": "M397.7 415.5 L396.6 415.5 L396.3 412.0 L385.3 416.2 L382.8 430.7 L384.2 470.3 L358.5 476.0 L341.6 480.2 L333.6 454.9 L318.9 408.1 L302.5 360.3 L300.5 349.2 L299.9 340.6 L299.0 310.5 L293.6 262.8 L293.3 252.0 L318.4 250.5 L317.1 234.2 L321.2 233.9"
+      "d": "M397.7 415.5 L396.6 415.5 L396.3 412.0 L385.3 416.2 L382.8 430.7 L384.2 470.3 L358.5 476.0 L341.6 480.2 L333.6 454.9 L318.9 408.1 L302.5 360.3 L300.5 349.2 L299.9 340.6 L299.0 310.5 L293.6 262.8 L293.3 252.0 L318.4 250.5 L317.1 234.2 L321.2 233.9",
+      "steps": [
+        "Sal de Metro Plaza y toma la calle Las Caobas hacia el norte.",
+        "Sigue por esa calle unos 400 m; D' Rafa queda junto a la Iglesia Bautista Internacional y el play."
+      ]
     },
     {
       "id": "infotep",
       "from": "INFOTEP",
-      "meters": 145,
-      "minutes": 2,
+      "minutes": 6,
+      "meters": 450,
+      "color": "amber",
       "streets": [
-        "Calle 4",
-        "Calle Las Javillas"
+        "Av. John F. Kennedy",
+        "Calle 4"
       ],
-      "d": "M384.0 145.3 L328.6 145.6 L329.2 249.9 L318.4 250.5 L317.1 234.2 L321.2 233.9"
+      "d": "M384.0 145.3 L473.1 142.2 L468.0 59.8 L466.6 38.4 L422.2 41.1 L348.0 44.3 L328.1 45.2 L328.2 59.3 L328.3 83.1 L329.1 233.9 L321.2 233.9",
+      "steps": [
+        "Sal del INFOTEP hacia la Av. John F. Kennedy.",
+        "Camina por el frente de la Kennedy hacia el oeste.",
+        "Entra por la callecita (Calle 4) y baja hasta D' Rafa."
+      ]
     }
   ]
 } as const
