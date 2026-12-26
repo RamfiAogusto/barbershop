@@ -95,6 +95,23 @@ function ReviewCard({ review }: { review: Review }) {
   )
 }
 
+function ReviewRequest() {
+  return (
+    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <p className="text-sm text-muted-foreground">¿Fuiste cliente? Cuéntanos cómo te fue.</p>
+      <a
+        href={BUSINESS.reviewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Deja tu reseña en Google para D' Rafa Peluquería"
+        className="border border-border px-6 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-primary hover:text-primary"
+      >
+        Deja tu reseña en Google
+      </a>
+    </div>
+  )
+}
+
 export function TestimonialsSection({ initialPayload }: { initialPayload?: ReviewsPayload }) {
   // El servidor ya trae las resenas reales, asi que el primer render muestra
   // las verdaderas. El fetch de cliente queda solo por si el servidor no pudo
@@ -120,15 +137,21 @@ export function TestimonialsSection({ initialPayload }: { initialPayload?: Revie
     return () => controller.abort()
   }, [initialPayload])
 
-  // Sin resenas verificadas de Google la seccion no existe. Publicar
-  // testimonios de relleno como si fueran de clientes reales es enganoso, y es
-  // ademas lo que Google penaliza.
+  // Sin resenas verificadas no mostramos testimonios de relleno, pero dejamos
+  // una invitacion para que quien ya nos visito pueda compartir su experiencia.
   if (payload.isFallback || payload.reviews.length === 0) {
-    return null
+    return (
+      <section id="resenas" className="border-t border-border py-24 lg:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+          <SectionHeading title="Tu opinión cuenta" ghost="Reseñas" />
+          <ReviewRequest />
+        </div>
+      </section>
+    )
   }
 
   return (
-    <section className="border-t border-border py-24 lg:py-32">
+    <section id="resenas" className="border-t border-border py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SectionHeading title="Lo que dicen" ghost="Reseñas" />
 
@@ -155,6 +178,7 @@ export function TestimonialsSection({ initialPayload }: { initialPayload?: Revie
             </a>
           </div>
         )}
+        <ReviewRequest />
 
         {/* Las resenas van en reja de hairlines, igual que los servicios: es el
             mismo tipo de contenido repetido y merece el mismo tratamiento. */}

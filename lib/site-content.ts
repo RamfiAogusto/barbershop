@@ -17,6 +17,7 @@ export const BUSINESS = {
   city: "Santo Domingo",
   region: "Distrito Nacional",
   maps: "https://www.google.com/maps/place/?q=place_id:ChIJqX-RDUiJr44RC2yG2fkCkTM",
+  reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJqX-RDUiJr44RC2yG2fkCkTM",
   instagram: "https://www.instagram.com/rafa_eldon/",
   facebook: "https://www.facebook.com/RafaelDondelcorte",
   foundedYear: 2003,
