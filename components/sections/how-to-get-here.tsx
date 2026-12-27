@@ -20,8 +20,8 @@ const ROUTE_COLORS: Record<Route["color"], string> = {
 // texto quede encima de la ruta, del local ni de otro rotulo.
 const REFERENCE_PLACEMENT: Record<RouteId, { dx: number; dy: number; anchor: Anchor }> = {
   "metro-plaza": { dx: 18, dy: -10, anchor: "start" },
-  // Encima del circulo: es el unico hueco entre la Calle 4 y la subida a la Kennedy.
-  infotep: { dx: 10, dy: -40, anchor: "middle" },
+  // A la derecha de la puerta: evita la Kennedy y el primer tramo de la ruta.
+  infotep: { dx: 18, dy: 16, anchor: "start" },
 }
 
 const LANDMARK_PLACEMENT: Record<
@@ -68,9 +68,21 @@ export function HowToGetHere() {
                 </g>
 
                 {/* Figuras reales de OpenStreetMap: la cancha en verde, como se ve en Google
-                    Maps, y el edificio de la iglesia. Son referencias, no llevan ruta. */}
+                    Maps, y las huellas de los edificios. Son referencias, no llevan ruta. */}
                 <path
                   d={WALKING_MAP.churchOutline}
+                  className="fill-muted-foreground/25 stroke-muted-foreground/70"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={WALKING_MAP.metroPlazaOutline}
+                  className="fill-muted-foreground/25 stroke-muted-foreground/70"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={WALKING_MAP.infotepOutline}
                   className="fill-muted-foreground/25 stroke-muted-foreground/70"
                   strokeWidth="2"
                   strokeLinejoin="round"

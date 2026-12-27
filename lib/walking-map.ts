@@ -1,11 +1,12 @@
 /**
  * Datos del mapa "Como llegar", ya proyectados a un lienzo SVG de 900x602.
  *
- * Calles y cancha vienen de OpenStreetMap. El recorrido desde el INFOTEP sale por
- * la calle de servicio hacia la Av. John F. Kennedy, recorre su frente hacia el
- * oeste y baja por la Calle 4 hasta el local (asi lo traza Google Maps). El de
- * Metro Plaza sigue la calle Las Caobas. Los minutos y metros son los que da
- * Google Maps para ir a pie. No hay servicio en vivo: es SVG estatico.
+ * Calles, cancha y huellas de edificios vienen de OpenStreetMap. El recorrido
+ * desde el INFOTEP sale por la puerta que da a la Av. John F. Kennedy, recorre
+ * su frente hacia el oeste y baja por la Calle 4 hasta el local (asi lo traza
+ * Google Maps). El de Metro Plaza sigue la calle Las Caobas. Los minutos y
+ * metros son los que da Google Maps para ir a pie. No hay servicio en vivo:
+ * es SVG estatico.
  */
 export const WALKING_MAP = {
   "viewBox": "105 0 700 545",
@@ -241,8 +242,8 @@ export const WALKING_MAP = {
     {
       "id": "infotep",
       "label": "INFOTEP",
-      "x": 384.0,
-      "y": 145.3
+      "x": 401.0,
+      "y": 55.0
     }
   ],
   "landmarks": [
@@ -260,6 +261,8 @@ export const WALKING_MAP = {
     }
   ],
   "playOutline": "M374.7 274.6 L381.9 336.8 L358.3 333.8 L338.8 324.6 L326.5 314.4 L314.1 297.0 L308.6 276.9 L374.7 274.6 Z",
+  "metroPlazaOutline": "M353.3 480.5 L376.1 480.1 L374.9 417.6 L410.6 404.1 L401.3 371.1 L382.1 371.5 L358.9 377.5 L356.1 368.7 L316.5 381.5 L348.1 477.3 L352.9 475.7 L353.3 480.5 Z",
+  "infotepOutline": "M328.2 58.9 L334.6 236.6 L439.6 231.8 L430.9 53.6 Z",
   "churchOutline": "M275.7 290.2 L247.7 291.4 L247.4 289.7 L234.0 290.2 L223.7 290.6 L226.8 328.2 L278.7 328.9 L275.7 290.2 Z",
   "routes": [
     {
@@ -280,18 +283,18 @@ export const WALKING_MAP = {
     {
       "id": "infotep",
       "from": "INFOTEP",
-      "minutes": 6,
-      "meters": 450,
+      "minutes": 4,
+      "meters": 300,
       "color": "amber",
       "streets": [
         "Av. John F. Kennedy",
         "Calle 4"
       ],
-      "d": "M384.0 145.3 L473.1 142.2 L468.0 59.8 L466.6 38.4 L422.2 41.1 L348.0 44.3 L328.1 45.2 L328.2 59.3 L328.3 83.1 L329.1 233.9 L321.2 233.9",
+      "d": "M401.0 55.0 L401.0 41.3 L348.0 44.3 L328.1 45.2 L328.2 58.9 L329.1 233.9 L321.2 233.9",
       "steps": [
-        "Sal del INFOTEP hacia la Av. John F. Kennedy.",
+        "Sal del INFOTEP por la puerta que da a la Av. John F. Kennedy.",
         "Camina por el frente de la Kennedy hacia el oeste.",
-        "Entra por la callecita (Calle 4) y baja hasta D' Rafa."
+        "Gira a la izquierda por la Calle 4 y baja hasta D' Rafa."
       ]
     }
   ]
