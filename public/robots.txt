@@ -7,6 +7,7 @@ Disallow: /_next/
 Disallow: /private/
 
 Allow: /_next/static/
+Allow: /_next/image
 Allow: /assets/
 
 Sitemap: https://www.drafapeluqueria.com/sitemap.xml

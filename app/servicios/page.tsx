@@ -97,10 +97,15 @@ export default function ServiciosPage() {
             <span className="rule-accent" />
             <h1 className="mt-5 font-display text-[clamp(2.6rem,7vw,4.8rem)] font-bold text-foreground">
               Servicios
+              <span className="mt-4 block font-display text-[clamp(1.1rem,2.4vw,1.5rem)] font-semibold tracking-[0.03em] text-primary">
+                Barbería y peluquería en {BUSINESS.neighborhood}, {BUSINESS.city}
+              </span>
             </h1>
             <p className="mt-5 max-w-[52ch] leading-relaxed text-muted-foreground">
-              Todo lo que se hace en el local, con la misma mano y sin apuro. Escribe por
-              WhatsApp para confirmar precio y disponibilidad.
+              Barbería en {BUSINESS.neighborhood} para hombres, mujeres y niños: corte clásico y a
+              tijera, arreglo de barba y más de {YEARS_OF_CRAFT} años de oficio en la misma silla.
+              Todo con la misma mano y sin apuro. Escribe por WhatsApp para confirmar precio y
+              disponibilidad.
             </p>
           </div>
         </section>

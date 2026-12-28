@@ -3,8 +3,8 @@ import type { Metadata } from "next"
 import { YEARS_OF_CRAFT } from "@/lib/site-content"
 
 export const metadata: Metadata = {
-  title: "Servicios y Cortes en Santo Domingo",
-  description: `Corte a tijera, corte clásico, arreglo de barba, corte femenino y de niños en Ensanche Carmelita. Más de ${YEARS_OF_CRAFT} años de experiencia. Reserva por WhatsApp.`,
+  title: "Servicios de Barbería en Ensanche Carmelita",
+  description: `Barbería y peluquería en Ensanche Carmelita, Santo Domingo: corte clásico y a tijera, barba, corte femenino y de niños. Más de ${YEARS_OF_CRAFT} años de oficio.`,
   keywords: [
     "servicios barbería Santo Domingo",
     "servicios peluquería Santo Domingo",
