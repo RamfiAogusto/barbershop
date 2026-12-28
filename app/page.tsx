@@ -5,7 +5,6 @@ import { About } from "@/components/sections/about"
 import { Services } from "@/components/sections/services"
 import { HoursBand } from "@/components/sections/hours-band"
 import { Gallery } from "@/components/sections/gallery"
-import { HowToGetHere } from "@/components/sections/how-to-get-here"
 import { Contact } from "@/components/sections/contact"
 import { TestimonialsSection } from "@/components/testimonials/testimonials-section"
 import { fetchGoogleReviews } from "@/lib/google-reviews"
@@ -28,7 +27,6 @@ export default async function Home() {
         <HoursBand />
         <Gallery />
         <TestimonialsSection initialPayload={reviews} />
-        <HowToGetHere />
         <Contact />
       </main>
       <Footer />

@@ -310,11 +310,6 @@
   opacity: 0;
 }
 
-.walking-route-card {
-  opacity: 0.55;
-  border-color: hsl(var(--border));
-}
-
 @keyframes walking-route-cycle {
   0% {
     stroke-dashoffset: 1;
@@ -333,38 +328,16 @@
   }
 }
 
-@keyframes walking-card-cycle {
-  0%,
-  46% {
-    opacity: 1;
-    border-color: var(--route-color);
-  }
-  52%,
-  100% {
-    opacity: 0.55;
-    border-color: hsl(var(--border));
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .walking-loop[data-activated="true"] .walking-route-overlay {
     animation: walking-route-cycle var(--walking-cycle) var(--route-delay) infinite;
   }
 
-  .walking-loop[data-activated="true"] .walking-route-card {
-    animation: walking-card-cycle var(--walking-cycle) var(--route-delay) infinite;
-  }
-
-  .walking-loop[data-playing="false"] .walking-route-overlay,
-  .walking-loop[data-playing="false"] .walking-route-card {
+  .walking-loop[data-playing="false"] .walking-route-overlay {
     animation-play-state: paused;
   }
 
   .walking-loop[data-playing="true"] .walking-route-overlay {
-    animation-play-state: running;
-  }
-
-  .walking-loop[data-playing="true"] .walking-route-card {
     animation-play-state: running;
   }
 
